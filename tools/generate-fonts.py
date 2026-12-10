@@ -37,8 +37,8 @@ ADVANCE_WIDTH = UPM
 ASCENT = UPM
 DESCENT = 0
 
-# default letter spacing = 1 unit
-LETTER_SPACING = int(round(UPM / 8))
+# Each square glyph occupies exactly one em; additional tracking belongs to the layout.
+LETTER_SPACING = 0
 
 NUM_RE = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
 
@@ -504,7 +504,7 @@ def export_svg_font(
         '<svg xmlns="http://www.w3.org/2000/svg">',
         '  <defs>',
         f'    <font id="{xml_escape(FONT_FAMILY)}" horiz-adv-x="{ADVANCE_WIDTH + LETTER_SPACING}">',
-        f'      <font-face font-family="{xml_escape(FONT_FAMILY, quote_escape)}" units-per-em="{UPM}" ascent="{ASCENT}" descent="{DESCENT}" />',
+        f'      <font-face font-family="{xml_escape(FONT_FAMILY, quote_escape)}" units-per-em="{UPM}" ascent="{ASCENT}" descent="{DESCENT}" cap-height="{UPM}" x-height="{UPM}" />',
         f'      <missing-glyph horiz-adv-x="{ADVANCE_WIDTH}" d="{_notdef_box_path()}" />',
     ]
 
@@ -637,6 +637,10 @@ def build_mmxx_font(src_dir: Path, dist_dir: Path) -> None:
     fb.setupHorizontalMetrics(hmtx)
     fb.setupHorizontalHeader(ascent=ASCENT, descent=DESCENT, lineGap=0)
     fb.setupOS2(
+        version=4,
+        # Uppercase aliases and lowercase letters share the full square design height.
+        sCapHeight=UPM,
+        sxHeight=UPM,
         sTypoAscender=ASCENT,
         sTypoDescender=DESCENT,
         sTypoLineGap=0,
