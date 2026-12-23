@@ -69,3 +69,12 @@ python tools/generate-video.py --chars=test --theme=classic --colors red - blue 
 # Export first frame as PNG
 python tools/generate-video.py --chars=test --theme=clouds --png=0
 ```
+
+### Browser Generator
+
+Serve the repository root over HTTP and open `tools/video-generator.html` to preview
+and export an animated SVG or PNG frame without installing the Python video tools.
+The browser generator includes client-side variants of the procedural themes and
+supports one glyph at a time; use its SVG upload control for custom polygon SVGs.
+Use the Python CLI when exact Python-rendered output is required, or for grid logos,
+GIF/Minecraft texture inputs, and MP4/WebM rendering.
