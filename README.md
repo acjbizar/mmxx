@@ -76,5 +76,6 @@ Serve the repository root over HTTP and open `tools/video-generator.html` to pre
 and export an animated SVG or PNG frame without installing the Python video tools.
 The browser generator includes client-side variants of the procedural themes and
 supports one glyph at a time; use its SVG upload control for custom polygon SVGs.
-Use the Python CLI when exact Python-rendered output is required, or for grid logos,
-GIF/Minecraft texture inputs, and MP4/WebM rendering.
+It also accepts a Minecraft texture image or an animated GIF (in browsers with
+WebCodecs `ImageDecoder` support). Use the Python CLI when exact Python-rendered
+output is required, or for grid logos and MP4/WebM rendering.
