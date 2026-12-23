@@ -37,14 +37,14 @@
       <label>Layout
         <select id="layout">
           <option value="1">Single character</option>
-          <option value="2">2 × 2 matrix</option>
+          <option value="2" selected>2 × 2 matrix</option>
           <option value="3">3 × 3 matrix</option>
           <option value="4">4 × 4 matrix</option>
           <option value="5">5 × 5 matrix</option>
         </select>
       </label>
       <label>Character(s), row by row
-        <input id="character" type="text" value="a" autocomplete="off">
+        <input id="character" type="text" value="mmxx" autocomplete="off">
       </label>
       <label id="gap-control" hidden>Matrix spacing
         <select id="gap">
@@ -72,7 +72,13 @@
       <label>Target color (color pulse)
         <input id="target" type="color" value="#ffffff">
       </label>
-      <label>Background color
+      <label>Background
+        <select id="background-mode">
+          <option value="color">Color</option>
+          <option value="none">Transparent / none</option>
+        </select>
+      </label>
+      <label id="background-color-control">Background color
         <input id="background" type="color" value="#ffffff">
       </label>
       <label>Duration (seconds)

@@ -177,12 +177,14 @@ export function browserAnimationRuntime(svg, config) {
     return { nx, ny, color: [parsed[0], parsed[1], parsed[2]], i };
   });
   const originalFills = polys.map((poly) => poly.getAttribute("fill"));
+  svg.querySelectorAll("rect").forEach((rect) => {
+    const x=Number(rect.getAttribute("x")||0),y=Number(rect.getAttribute("y")||0);
+    const width=Number(rect.getAttribute("width")),height=Number(rect.getAttribute("height"));
+    if(x===vx&&y===vy&&width===vw&&height===vh) rect.remove();
+  });
   if (config.background) {
-    let background = svg.querySelector(":scope > rect");
-    if (!background) {
-      background = document.createElementNS(SVG_NS, "rect");
-      svg.insertBefore(background, svg.firstChild);
-    }
+    const background = document.createElementNS(SVG_NS, "rect");
+    svg.insertBefore(background, svg.firstChild);
     background.setAttribute("x", String(vx));
     background.setAttribute("y", String(vy));
     background.setAttribute("width", String(vw));
@@ -786,7 +788,7 @@ function configFromForm() {
     duration: Math.max(1, Math.min(120, Number($("duration").value) || 12)),
     color: $("use-color").checked ? $("color").value : null,
     target: rgb($("target").value),
-    background: $("background").value,
+    background: $("background-mode").value === "none" ? null : $("background").value,
     minecraftTexture,
     gifFrames: gifSource?.frames || null,
     gifDuration: gifSource?.duration || 0,
@@ -906,6 +908,10 @@ $("gif-file").addEventListener("change", async (event) => {
   try { gifSource = await decodeGif(file); refresh(); }
   catch (error) { showError(error); }
 });
+$("background-mode").addEventListener("change", () => {
+  $("background-color-control").hidden=$("background-mode").value==="none";
+  refresh();
+});
 [themeSelect, $("use-color"), $("color"), $("target"), $("background"), $("duration"), $("seed")].forEach((node) => node.addEventListener("change", refresh));
 $("pause").addEventListener("click", () => {
   if (!animation) return;
@@ -972,6 +978,7 @@ $("download-png").addEventListener("click", async () => {
   image.src = url;
 });
 
+$("gap-control").hidden=Number($("layout").value)===1;
 loadCharacter().catch(showError);
 
 export { PythonRandom };

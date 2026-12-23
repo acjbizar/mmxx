@@ -75,7 +75,8 @@ python tools/generate-video.py --chars=test --theme=clouds --png=0
 Serve the repository root over HTTP and open `tools/video-generator.html` to preview
 and export an animated SVG or PNG frame without installing the Python video tools.
 The browser generator includes client-side variants of the procedural themes and
-supports single glyphs and 2×2 through 5×5 character matrices; use its SVG upload
-control for custom polygon SVGs. It also accepts a Minecraft texture image or an
-animated GIF (in browsers with WebCodecs `ImageDecoder` support). Use the Python
-CLI when exact Python-rendered output is required, or for MP4/WebM rendering.
+defaults to a 2×2 `mmxx` matrix and supports 2×2 through 5×5 character matrices,
+with a transparent background option. Use its SVG upload control for custom
+polygon SVGs. It also accepts a Minecraft texture image or an animated GIF (in
+browsers with WebCodecs `ImageDecoder` support). Use the Python CLI when exact
+Python-rendered output is required, or for MP4/WebM rendering.
