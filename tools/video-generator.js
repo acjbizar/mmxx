@@ -811,9 +811,64 @@ function refresh() {
   }
 }
 
+function parseCharacters(value) {
+  const tokens=value.trim().split(/\s+/);
+  if(tokens.length>1&&tokens.every((token)=>/^(?:u\+?[0-9a-f]{1,6}|[0-9a-f]{4,6})$/i.test(token))) {
+    return tokens.map((token)=>{
+      const digits=token.replace(/^u\+?/i,"");
+      const codepoint=Number.parseInt(digits,16);
+      if(codepoint>0x10ffff||codepoint<0||codepoint>=0xd800&&codepoint<=0xdfff) throw new Error(`Invalid Unicode code point: ${token}`);
+      return String.fromCodePoint(codepoint);
+    });
+  }
+  return Array.from(value);
+}
+
+async function buildCharacterGrid(chars, gridSize, gapFlag) {
+  const prefix=$("inverse").checked?"inverse":"character";
+  const glyphs=await Promise.all(chars.map(async(char)=>{
+    const codepoint=char.codePointAt(0).toString(16).padStart(4,"0");
+    const response=await fetch(`../src/${prefix}-u${codepoint}.svg`);
+    if(!response.ok) throw new Error(`No ${prefix} SVG found for U+${codepoint.toUpperCase()}.`);
+    const svg=safeSvg(await response.text());
+    const numbers=(svg.getAttribute("viewBox")||"0 0 240 240").match(/[-+]?(?:\d*\.)?\d+(?:[eE][-+]?\d+)?/g)?.map(Number)||[];
+    const viewBox=numbers.length===4?numbers:[0,0,240,240];
+    return {svg,viewBox};
+  }));
+  const maxWidth=Math.max(...glyphs.map(({viewBox})=>viewBox[2]));
+  const maxHeight=Math.max(...glyphs.map(({viewBox})=>viewBox[3]));
+  const gapX=gapFlag?maxWidth/8:0,gapY=gapFlag?maxHeight/8:0,padX=gapX,padY=gapY;
+  const width=gridSize*maxWidth+(gridSize-1)*gapX+2*padX;
+  const height=gridSize*maxHeight+(gridSize-1)*gapY+2*padY;
+  const svg=document.createElementNS(SVG_NS,"svg");
+  svg.setAttribute("viewBox",`0 0 ${width} ${height}`);
+  for(let index=0;index<glyphs.length;index++) {
+    const {svg:glyph,viewBox:[minX,minY,glyphWidth,glyphHeight]}=glyphs[index];
+    glyph.querySelectorAll("rect").forEach((rect)=>{
+      if(Number(rect.getAttribute("x")||0)===0&&Number(rect.getAttribute("y")||0)===0
+        &&Number(rect.getAttribute("width"))===glyphWidth&&Number(rect.getAttribute("height"))===glyphHeight
+        &&["#fff","#ffffff","white"].includes((rect.getAttribute("fill")||"").toLowerCase())) rect.remove();
+    });
+    const cellX=padX+(index%gridSize)*(maxWidth+gapX),cellY=padY+Math.floor(index/gridSize)*(maxHeight+gapY);
+    const group=document.createElementNS(SVG_NS,"g");
+    group.setAttribute("data-glyph-index",String(index+1));
+    group.setAttribute("transform",`translate(${cellX+(maxWidth-glyphWidth)/2-minX},${cellY+(maxHeight-glyphHeight)/2-minY})`);
+    for(const child of Array.from(glyph.children)) group.append(document.importNode(child,true));
+    svg.append(group);
+  }
+  return svg;
+}
+
 async function loadCharacter() {
-  const chars = Array.from($("character").value);
-  if (chars.length !== 1 || !chars[0]) throw new Error("Enter exactly one character.");
+  const gridSize=Number($("layout").value),chars=parseCharacters($("character").value);
+  const required=gridSize===1?1:gridSize*gridSize;
+  if(chars.length!==required) throw new Error(gridSize===1?"Enter exactly one character.":`Enter exactly ${required} characters for the ${gridSize} × ${gridSize} matrix.`);
+  if(chars.some((char)=>char.length===0)) throw new Error("Enter valid Unicode characters.");
+  if(gridSize>1) {
+    sourceSvg=await buildCharacterGrid(chars,gridSize,Number($("gap").value));
+    refresh();
+    return;
+  }
   const codepoint = chars[0].codePointAt(0).toString(16).padStart(4, "0");
   const prefix = $("inverse").checked ? "inverse" : "character";
   const response = await fetch(`../src/${prefix}-u${codepoint}.svg`);
@@ -826,6 +881,11 @@ function showError(error) { $("status").textContent = error.message; }
 
 $("character").addEventListener("change", () => loadCharacter().catch(showError));
 $("inverse").addEventListener("change", () => loadCharacter().catch(showError));
+$("layout").addEventListener("change", () => {
+  $("gap-control").hidden=Number($("layout").value)===1;
+  loadCharacter().catch(showError);
+});
+$("gap").addEventListener("change", () => loadCharacter().catch(showError));
 $("svg-file").addEventListener("change", async (event) => {
   const [file] = event.target.files;
   if (!file) return;
