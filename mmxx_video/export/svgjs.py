@@ -107,7 +107,7 @@ def _build_js(scene: Scene, theme: Theme, *, duration: float, fps_hint: int) -> 
     override_hsv = list(scene.override_hsv) if scene.override_hsv is not None else None
 
     pulses = None
-    if theme_name in {"classic", "diamond", "silver", "gold", "bronze", "ruby", "jade", "sapphire", "emerald", "rainbow", "fire", "ice", "valentines", "snow"}:
+    if theme_name in {"classic", "to", "diamond", "silver", "gold", "bronze", "ruby", "jade", "sapphire", "emerald", "rainbow", "fire", "ice", "valentines", "snow"}:
         pulses = _pack_pulses(scene.pulses_per_poly)
 
     # Theme-specific exported state
@@ -117,8 +117,18 @@ def _build_js(scene: Scene, theme: Theme, *, duration: float, fps_hint: int) -> 
     def _get(obj: Any, name: str, default: Any = None) -> Any:
         return getattr(obj, name, default)
 
+    if theme_name == "to":
+        state["target_rgb"] = list(map(int, _get(theme, "target_rgb")))
+    elif theme_name == "clouds":
+        state["seed"] = int(_get(theme, "seed"))
+        state["speed"] = float(_get(theme, "speed"))
+        state["scale"] = float(_get(theme, "scale"))
+        state["sky_top"] = list(map(int, _get(theme, "sky_top")))
+        state["sky_bottom"] = list(map(int, _get(theme, "sky_bottom")))
+        state["cloud_shadow"] = list(map(int, _get(theme, "cloud_shadow")))
+        state["cloud_white"] = list(map(int, _get(theme, "cloud_white")))
     # Materials (diamond / hsv)
-    if theme_name == "diamond":
+    elif theme_name == "diamond":
         ph = _get(theme, "poly_hsv")
         cfg = _get(theme, "cfg")
         if cfg is not None:
@@ -384,6 +394,45 @@ def _build_js(scene: Scene, theme: Theme, *, duration: float, fps_hint: int) -> 
         const a = whitenessAt(t,i);
         const r = baseRGB[i*3], g = baseRGB[i*3+1], b = baseRGB[i*3+2];
         polys[i].setAttribute('fill', rgbToHex(mixToWhite([r,g,b], a)));
+      }}
+      return;
+    }}
+
+    if (THEME === 'to') {{
+      const target = state.target_rgb;
+      for (let i=0;i<N;i++) {{
+        const base = [baseRGB[i*3], baseRGB[i*3+1], baseRGB[i*3+2]];
+        polys[i].setAttribute('fill', rgbToHex(mixRGB(base, target, whitenessAt(t,i))));
+      }}
+      return;
+    }}
+
+    if (THEME === 'clouds') {{
+      const seed = state.seed, speed = state.speed, scale = state.scale;
+      const skyTop = state.sky_top, skyBottom = state.sky_bottom;
+      const cloudShadow = state.cloud_shadow, cloudWhite = state.cloud_white;
+      const bob = 0.06*Math.sin(2.0*Math.PI*(0.035*t));
+      for (let i=0;i<N;i++) {{
+        const nx = polyNx[i], ny = polyNy[i];
+        const sky = mixRGB(skyTop, skyBottom, clamp01(ny));
+
+        const x = nx*scale + t*speed;
+        const y = ny*scale*0.92 + bob;
+        const wx = fbm2(x*0.65 + 11.3, y*0.65 + 7.7, seed + 17, 3);
+        const wy = fbm2(x*0.65 + 31.1, y*0.65 + 19.9, seed + 29, 3);
+        const xw = x + 0.85*(wx - 0.5);
+        const yw = y + 0.85*(wy - 0.5);
+
+        const n1 = fbm2(xw, yw, seed, 5);
+        const n2 = fbm2(xw*1.6 + 23.0, yw*1.6 + 41.0, seed + 101, 4);
+        const field = clamp01(0.62*n1 + 0.38*n2 + 0.18*(0.55 - ny));
+        const cloud = smoothstep(0.58, 0.78, field);
+        const core = smoothstep(0.72, 0.92, field);
+
+        const shade = clamp01(0.25 + 0.55*(1.0 - ny));
+        let cloudCol = mixRGB(cloudShadow, cloudWhite, clamp01(0.35 + 0.65*core));
+        cloudCol = mixRGB(cloudCol, cloudShadow, (1.0 - core)*0.35*shade);
+        polys[i].setAttribute('fill', rgbToHex(mixRGB(sky, cloudCol, cloud)));
       }}
       return;
     }}
