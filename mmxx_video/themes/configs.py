@@ -6,6 +6,7 @@ from typing import Dict, List, Optional
 class ThemeConfig:
     kind: str
     base_hue: Optional[float] = None
+    body_hues: Optional[List[float]] = None
     hue_jitter: float = 0.0
 
     body_sat_min: float = 0.0
@@ -350,6 +351,26 @@ def get_theme_config(theme: str) -> ThemeConfig:
             fire_sat_base_min=0.28, fire_sat_base_max=0.62,
             fire_sat_peak_min=0.80, fire_sat_peak_max=1.00,
             fire_white_mix_min=0.10, fire_white_mix_max=0.38,
+        ))
+
+    if theme == "christmas":
+        return _cfg_merge(common, dict(
+            body_hues=[350/360.0, 0/360.0, 120/360.0, 140/360.0, 42/360.0],
+            body_sat_min=0.78, body_sat_max=1.00,
+            body_v_min=0.16, body_v_max=0.90, body_v_gamma=1.05,
+            body_sat_mul=1.08,
+            sat_dark_boost=0.20,
+            hue_tone_amp=0.008,
+            hue_shimmer_amp=0.018,
+            val_shimmer_amp=0.040,
+            spec_edge0=0.50, spec_scale=0.92,
+            sheen_mix=0.18, sheen_sat_boost=0.28, sheen_hue_shift=0.006,
+            fire_prob=0.78,
+            fire_hues=[0/360.0, 8/360.0, 35/360.0, 45/360.0, 120/360.0, 145/360.0],
+            fire_hue_jitter=0.055,
+            fire_sat_base_min=0.24, fire_sat_base_max=0.56,
+            fire_sat_peak_min=0.72, fire_sat_peak_max=1.00,
+            fire_white_mix_min=0.12, fire_white_mix_max=0.42,
         ))
 
     if theme == "snow":

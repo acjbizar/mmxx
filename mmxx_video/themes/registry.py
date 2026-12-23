@@ -36,6 +36,7 @@ THEME_CHOICES = [
     "ruby", "jade", "sapphire", "emerald",
     "rainbow",
     "fire", "ice",
+    "christmas",
     "valentines",
     "matrix",
     "snow",

@@ -2,7 +2,7 @@ const themes = [
   ["none", "No animation"], ["classic", "Classic glints"], ["to", "Pulse to target color"], ["gif", "GIF image colors"],
   ["diamond", "Diamond"], ["silver", "Silver"], ["gold", "Gold"], ["bronze", "Bronze"],
   ["ruby", "Ruby"], ["jade", "Jade"], ["sapphire", "Sapphire"], ["emerald", "Emerald"],
-  ["rainbow", "Rainbow"], ["fire", "Fire"], ["ice", "Ice"], ["valentines", "Valentines"],
+  ["rainbow", "Rainbow"], ["fire", "Fire"], ["ice", "Ice"], ["christmas", "Christmas"], ["valentines", "Valentines"],
   ["snow", "Snow"], ["clouds", "Clouds"], ["minecraft", "Minecraft"], ["deidee", "Deidee"],
   ["heart", "Heart"], ["static", "Static"], ["matrix", "Matrix"], ["champagne", "Champagne"],
   ["camo", "Camo"], ["fireworks", "Fireworks"], ["nuke", "Nuke"],
@@ -15,7 +15,7 @@ const materialDefaults = {
   kind:"hsv",base_hue:null,hue_jitter:0,body_sat_min:0,body_sat_max:0,body_v_min:0,body_v_max:1,body_v_gamma:1,
   body_sat_mul:1,sat_dark_boost:0,hue_tone_amp:0,hue_shimmer_amp:0,val_shimmer_amp:0,amb_base:.05,amb_amp:.03,amb_freq:.025,
   gl_pulse_w:.86,gl_shim_w:.55,spec_edge0:.48,spec_scale:.98,sheen_mix:.20,sheen_sat_boost:.15,sheen_hue_shift:0,
-  fire_prob:0,fire_hues:null,fire_hue_jitter:0,fire_hue_drift_amp:.015,fire_hue_drift_freq:.06,fire_gate0:.58,
+  body_hues:null,fire_prob:0,fire_hues:null,fire_hue_jitter:0,fire_hue_drift_amp:.015,fire_hue_drift_freq:.06,fire_gate0:.58,
   fire_sat_base_min:.12,fire_sat_base_max:.28,fire_sat_peak_min:.40,fire_sat_peak_max:.78,fire_sat_mul_lo:.85,fire_sat_mul_hi:1.25,
   fire_white_mix_min:.48,fire_white_mix_max:.72,
 };
@@ -31,6 +31,7 @@ const materialConfig = {
   rainbow: { base_hue:null,hue_jitter:0,body_sat_min:.82,body_sat_max:1,body_v_min:.18,body_v_max:.92,body_v_gamma:1,body_sat_mul:1.08,sat_dark_boost:.18,hue_tone_amp:0,hue_shimmer_amp:.030,val_shimmer_amp:.040,amb_base:.06,amb_amp:.025,amb_freq:.025,gl_pulse_w:.86,gl_shim_w:.55,spec_edge0:.50,spec_scale:.90,sheen_mix:.12,sheen_sat_boost:.32,sheen_hue_shift:0,fire_prob:.80,fire_hues:fireHuesDefault,fire_hue_jitter:.10,fire_sat_base_min:.34,fire_sat_base_max:.70,fire_sat_peak_min:.90,fire_sat_peak_max:1,fire_sat_mul_lo:.85,fire_sat_mul_hi:1.25,fire_white_mix_min:.06,fire_white_mix_max:.30 },
   fire: { base_hue:25/360,hue_jitter:.070,body_sat_min:.85,body_sat_max:1,body_v_min:.12,body_v_max:.90,body_v_gamma:1.08,body_sat_mul:1.10,sat_dark_boost:.38,hue_tone_amp:.012,hue_shimmer_amp:.020,val_shimmer_amp:.030,amb_base:.06,amb_amp:.025,amb_freq:.025,gl_pulse_w:.86,gl_shim_w:.55,spec_edge0:.46,spec_scale:.92,sheen_mix:.10,sheen_sat_boost:.36,sheen_hue_shift:.018,fire_prob:.92,fire_hues:[0,12,25,40,55,65,330].map((h)=>h/360),fire_hue_jitter:.11,fire_sat_base_min:.40,fire_sat_base_max:.80,fire_sat_peak_min:.90,fire_sat_peak_max:1,fire_sat_mul_lo:.85,fire_sat_mul_hi:1.25,fire_white_mix_min:.05,fire_white_mix_max:.22 },
   ice: { base_hue:205/360,hue_jitter:.055,body_sat_min:.75,body_sat_max:1,body_v_min:.18,body_v_max:.96,body_v_gamma:.95,body_sat_mul:1.08,sat_dark_boost:.16,hue_tone_amp:.010,hue_shimmer_amp:.020,val_shimmer_amp:.040,amb_base:.06,amb_amp:.025,amb_freq:.025,gl_pulse_w:.86,gl_shim_w:.55,spec_edge0:.52,spec_scale:.92,sheen_mix:.22,sheen_sat_boost:.30,sheen_hue_shift:-.010,fire_prob:.62,fire_hues:[175,195,210,225,245,275].map((h)=>h/360),fire_hue_jitter:.10,fire_sat_base_min:.25,fire_sat_base_max:.55,fire_sat_peak_min:.75,fire_sat_peak_max:1,fire_sat_mul_lo:.85,fire_sat_mul_hi:1.25,fire_white_mix_min:.12,fire_white_mix_max:.35 },
+  christmas: { body_hues:[350,0,120,140,42].map((h)=>h/360),body_sat_min:.78,body_sat_max:1,body_v_min:.16,body_v_max:.90,body_v_gamma:1.05,body_sat_mul:1.08,sat_dark_boost:.20,hue_tone_amp:.008,hue_shimmer_amp:.018,val_shimmer_amp:.040,amb_base:.06,amb_amp:.025,amb_freq:.025,gl_pulse_w:.86,gl_shim_w:.55,spec_edge0:.50,spec_scale:.92,sheen_mix:.18,sheen_sat_boost:.28,sheen_hue_shift:.006,fire_prob:.78,fire_hues:[0,8,35,45,120,145].map((h)=>h/360),fire_hue_jitter:.055,fire_sat_base_min:.24,fire_sat_base_max:.56,fire_sat_peak_min:.72,fire_sat_peak_max:1,fire_sat_mul_lo:.85,fire_sat_mul_hi:1.25,fire_white_mix_min:.12,fire_white_mix_max:.42 },
   valentines: { base_hue:335/360,hue_jitter:.090,body_sat_min:.78,body_sat_max:1,body_v_min:.22,body_v_max:.98,body_v_gamma:.95,body_sat_mul:1.10,sat_dark_boost:.18,hue_tone_amp:.012,hue_shimmer_amp:.028,val_shimmer_amp:.045,amb_base:.06,amb_amp:.025,amb_freq:.025,gl_pulse_w:.86,gl_shim_w:.55,spec_edge0:.50,spec_scale:.92,sheen_mix:.16,sheen_sat_boost:.34,sheen_hue_shift:.010,fire_prob:.78,fire_hues:[350,0,10,330,315,45].map((h)=>h/360),fire_hue_jitter:.10,fire_sat_base_min:.28,fire_sat_base_max:.62,fire_sat_peak_min:.80,fire_sat_peak_max:1,fire_sat_mul_lo:.85,fire_sat_mul_hi:1.25,fire_white_mix_min:.10,fire_white_mix_max:.38 },
   snow: { base_hue:205/360,hue_jitter:.05,body_sat_min:.04,body_sat_max:.30,body_v_min:.10,body_v_max:1,body_v_gamma:.90,body_sat_mul:1,sat_dark_boost:.05,hue_tone_amp:.004,hue_shimmer_amp:.010,val_shimmer_amp:.055,amb_base:.06,amb_amp:.025,amb_freq:.025,gl_pulse_w:.86,gl_shim_w:.55,spec_edge0:.52,spec_scale:.96,sheen_mix:.30,sheen_sat_boost:.06,sheen_hue_shift:-.004,fire_prob:.55,fire_hues:[190,205,220,235,255].map((h)=>h/360),fire_hue_jitter:.08,fire_sat_base_min:.10,fire_sat_base_max:.30,fire_sat_peak_min:.25,fire_sat_peak_max:.55,fire_sat_mul_lo:.85,fire_sat_mul_hi:1.25,fire_white_mix_min:.60,fire_white_mix_max:.88 },
 };
@@ -105,6 +106,9 @@ export function browserAnimationRuntime(svg, config) {
   if (config.theme === "gif" && !config.gifFrames?.length) throw new Error("Choose an animated GIF first.");
   const viewBox = (svg.getAttribute("viewBox") || "0 0 240 240").split(/[ ,]+/).map(Number);
   const [vx, vy, vw, vh] = viewBox.length === 4 && viewBox.every(Number.isFinite) ? viewBox : [0, 0, 240, 240];
+  const rootMatrix=svg.getCTM?.();
+  const matrixDeterminant=rootMatrix?rootMatrix.a*rootMatrix.d-rootMatrix.b*rootMatrix.c:0;
+  const inverseRootMatrix=Math.abs(matrixDeterminant)>1e-12?rootMatrix.inverse():null;
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d", { willReadFrequently: true });
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -162,15 +166,25 @@ export function browserAnimationRuntime(svg, config) {
     const points = (poly.getAttribute("points") || "").match(/[-+]?(?:\d*\.)?\d+(?:[eE][-+]?\d+)?/g)?.map(Number) || [];
     let x = 0, y = 0, count = 0;
     for (let p = 0; p + 1 < points.length; p += 2) { x += points[p]; y += points[p + 1]; count++; }
-    let node = poly;
-    while (node && node !== svg) {
-      const transform = node.getAttribute?.("transform") || "";
-      const translated = transform.match(/translate\(\s*([-+\d.eE]+)(?:[ ,]+([-+\d.eE]+))?\s*\)/);
-      if (translated) { x += Number(translated[1]); y += Number(translated[2] || 0); }
-      node = node.parentElement || node.parentNode;
+    if (count) {
+      x/=count;
+      y/=count;
+      const elementMatrix=poly.getCTM?.();
+      if(inverseRootMatrix&&elementMatrix) {
+        const matrix=inverseRootMatrix.multiply(elementMatrix);
+        [x,y]=[matrix.a*x+matrix.c*y+matrix.e,matrix.b*x+matrix.d*y+matrix.f];
+      } else {
+        let node=poly;
+        while(node&&node!==svg) {
+          const transform=node.getAttribute?.("transform")||"";
+          const translated=transform.match(/translate\(\s*([-+\d.eE]+)(?:[ ,]+([-+\d.eE]+))?\s*\)/);
+          if(translated) { x+=Number(translated[1]);y+=Number(translated[2]||0); }
+          node=node.parentElement||node.parentNode;
+        }
+      }
     }
-    const nx = clamp(((count ? x / count : vx + vw / 2) - vx) / (vw || 1));
-    const ny = clamp(((count ? y / count : vy + vh / 2) - vy) / (vh || 1));
+    const nx=clamp(((count?x:vx+vw/2)-vx)/(vw||1));
+    const ny=clamp(((count?y:vy+vh/2)-vy)/(vh||1));
     context.fillStyle = config.color || getComputedStyle(poly).fill || "#000";
     context.fillRect(0, 0, 1, 1);
     const parsed = context.getImageData(0, 0, 1, 1).data;
@@ -234,6 +248,9 @@ export function browserAnimationRuntime(svg, config) {
     } else if (overrideHsv) {
       bodyHue = overrideHsv[0];
       bodySat = clamp(Math.max(overrideHsv[1], rng.uniform(material.body_sat_min, material.body_sat_max)) * .90, material.body_sat_min, material.body_sat_max);
+    } else if (material.body_hues) {
+      bodyHue=material.body_hues[rng.randbelow(material.body_hues.length)];
+      bodySat=rng.uniform(material.body_sat_min,material.body_sat_max);
     } else {
       bodyHue = material.base_hue === null ? rng.random() : (material.base_hue + rng.uniform(-material.hue_jitter, material.hue_jitter) + 1) % 1;
       bodySat = rng.uniform(material.body_sat_min, material.body_sat_max);

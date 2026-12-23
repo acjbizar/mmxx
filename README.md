@@ -80,3 +80,6 @@ with a transparent background option. Use its SVG upload control for custom
 polygon SVGs. It also accepts a Minecraft texture image or an animated GIF (in
 browsers with WebCodecs `ImageDecoder` support). Use the Python CLI when exact
 Python-rendered output is required, or for MP4/WebM rendering.
+
+The seasonal `christmas` theme is available in both the browser generator and
+Python CLI (`--theme=christmas`).

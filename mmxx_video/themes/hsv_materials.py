@@ -103,7 +103,9 @@ class HSVTheme:
             else:
                 # Refactor configs don't carry the palette-bias fields from the legacy script.
                 # When base_hue is None, pick any hue.
-                if cfg.base_hue is None:
+                if cfg.body_hues is not None:
+                    body_hue = rng.choice(cfg.body_hues)
+                elif cfg.base_hue is None:
                     body_hue = rng.random()
                 else:
                     body_hue = (cfg.base_hue + rng.uniform(-cfg.hue_jitter, cfg.hue_jitter)) % 1.0

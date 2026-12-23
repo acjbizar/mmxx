@@ -107,7 +107,7 @@ def _build_js(scene: Scene, theme: Theme, *, duration: float, fps_hint: int) -> 
     override_hsv = list(scene.override_hsv) if scene.override_hsv is not None else None
 
     pulses = None
-    if theme_name in {"classic", "to", "diamond", "silver", "gold", "bronze", "ruby", "jade", "sapphire", "emerald", "rainbow", "fire", "ice", "valentines", "snow"}:
+    if theme_name in {"classic", "to", "diamond", "silver", "gold", "bronze", "ruby", "jade", "sapphire", "emerald", "rainbow", "fire", "ice", "christmas", "valentines", "snow"}:
         pulses = _pack_pulses(scene.pulses_per_poly)
 
     # Theme-specific exported state
@@ -138,7 +138,7 @@ def _build_js(scene: Scene, theme: Theme, *, duration: float, fps_hint: int) -> 
         else:
             state["cfg"] = {"kind": "diamond"}
         state["poly_hsv"] = [asdict(x) for x in ph] if ph is not None else []
-    elif theme_name in {"silver", "gold", "bronze", "ruby", "jade", "sapphire", "emerald", "rainbow", "fire", "ice", "valentines", "snow"}:
+    elif theme_name in {"silver", "gold", "bronze", "ruby", "jade", "sapphire", "emerald", "rainbow", "fire", "ice", "christmas", "valentines", "snow"}:
         ph = _get(theme, "poly_hsv")
         cfg = _get(theme, "cfg")
         if cfg is not None:
