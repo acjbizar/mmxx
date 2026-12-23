@@ -389,7 +389,7 @@ export function browserAnimationRuntime(svg, config) {
         for (const candidate of frames) { elapsed += candidate.duration; if (position < elapsed) { frame=candidate; break; } }
         const px=Math.round(nx*(frame.width-1)), py=Math.round(ny*(frame.height-1)), offset=(py*frame.width+px)*4;
         const alpha=frame.pixels[offset+3]/255;
-        out=frame.pixels.slice(offset,offset+3).map((channel,index)=>Math.round(channel*alpha+gifBackground[index]*(1-alpha)));
+        out=Array.from(frame.pixels.slice(offset,offset+3),(channel,index)=>Math.round(channel*alpha+gifBackground[index]*(1-alpha)));
       } else if (theme === "minecraft" && mcPolys) {
         const cfg={amb_base:.02,amb_amp:.03,amb_freq:.030,gl_pulse_w:.80,gl_shim_w:.52,spec_edge0:.36,spec_scale:.72};
         const pm=mcPolys[i], tone=clamp(pm.tone+.05*Math.sin(2*Math.PI*(.06*t+pm.tonePhase)));
